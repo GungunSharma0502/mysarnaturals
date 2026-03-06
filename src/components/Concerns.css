@@ -1,0 +1,90 @@
+/* ===== Shop by Concern CSS ===== */
+.concerns-section { background: var(--cream); padding: 80px 0; }
+
+.concerns-header { text-align: center; margin-bottom: 50px; }
+.concerns-header .section-subtitle { margin: 0 auto; }
+
+.concerns-row-label {
+  grid-column: 1 / -1;
+  margin: 10px 0 2px;
+}
+.concerns-row-label span {
+  font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--brown-light);
+  padding: 4px 12px;
+  background: var(--parchment);
+  border-radius: var(--radius-full);
+}
+
+.concerns-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 16px 10px;
+  row-gap: 24px;
+}
+
+/* Individual concern card */
+.concern-card {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 10px;
+  cursor: pointer; position: relative;
+}
+.concern-icon {
+  width: 76px; height: 76px; border-radius: 50%;
+  background: var(--parchment);
+  border: 2px solid var(--parchment2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; color: var(--primary);
+  transition: var(--transition);
+}
+.concern-card:hover .concern-icon {
+  background: var(--primary); color: white;
+  border-color: var(--primary);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(43, 83, 41, 0.3);
+}
+.concern-name {
+  font-size: 0.73rem; font-weight: 500;
+  color: var(--brown-mid); text-align: center;
+  line-height: 1.35; transition: var(--transition);
+}
+.concern-card:hover .concern-name { color: var(--primary); font-weight: 600; }
+
+/* Subcategory tooltip */
+.concern-tooltip {
+  position: absolute; top: calc(100% + 8px); left: 50%;
+  transform: translateX(-50%) scale(0.92);
+  transform-origin: top center;
+  background: var(--white); border-radius: var(--radius);
+  padding: 12px; box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+  min-width: 170px; z-index: 50;
+  opacity: 0; pointer-events: none;
+  transition: var(--transition);
+}
+.concern-card:hover .concern-tooltip {
+  opacity: 1; pointer-events: auto;
+  transform: translateX(-50%) scale(1);
+}
+.concern-tooltip h5 {
+  font-size: 0.75rem; font-weight: 700;
+  color: var(--primary); margin-bottom: 8px;
+  padding-bottom: 6px; border-bottom: 1px solid var(--border);
+  text-transform: uppercase; letter-spacing: 0.05em;
+  font-family: var(--font-body);
+}
+.concern-tooltip ul li {
+  font-size: 0.75rem; color: var(--brown-mid);
+  padding: 3px 0; display: flex; align-items: center; gap: 6px;
+}
+.concern-tooltip ul li::before {
+  content: ''; width: 4px; height: 4px;
+  border-radius: 50%; background: var(--gold); flex-shrink: 0;
+}
+
+/* Responsive */
+@media (max-width: 1100px) { .concerns-grid { grid-template-columns: repeat(8, 1fr); } }
+@media (max-width: 900px)  { .concerns-grid { grid-template-columns: repeat(6, 1fr); } }
+@media (max-width: 680px)  { .concerns-grid { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 420px)  { .concerns-grid { grid-template-columns: repeat(3, 1fr); } }

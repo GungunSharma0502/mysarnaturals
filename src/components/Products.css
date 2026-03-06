@@ -1,0 +1,66 @@
+/* ===== Products Component CSS ===== */
+
+/* --- Featured --- */
+.featured-section { background: var(--white); padding: 70px 0; }
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.products-grid .product-card { background: var(--cream); }
+
+/* --- Bestsellers / Slider --- */
+.bestsellers-section { background: var(--parchment); padding: 80px 0; }
+
+.slider-outer { position: relative; }
+.slider-wrap  { overflow: hidden; }
+.slider-track {
+  display: flex; gap: 20px;
+  transition: transform 0.4s ease;
+  will-change: transform;
+}
+.slider-track .product-card {
+  min-width: calc(25% - 15px);
+  flex-shrink: 0;
+  background: var(--white);
+}
+
+.slider-arrow {
+  position: absolute; top: 50%; z-index: 5;
+  width: 42px; height: 42px; border-radius: 50%;
+  background: var(--white); border: 1px solid var(--border);
+  color: var(--brown); font-size: 0.9rem;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition); cursor: pointer;
+  transform: translateY(-50%);
+}
+.slider-arrow:hover { background: var(--primary); color: white; border-color: var(--primary); }
+.slider-arrow.left  { left: -16px; }
+.slider-arrow.right { right: -16px; }
+
+.slider-dots {
+  display: flex; gap: 10px;
+  justify-content: center; margin-top: 28px;
+}
+.slider-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--parchment2); border: none;
+  cursor: pointer; transition: var(--transition); padding: 0;
+}
+.slider-dot.active { background: var(--primary); width: 24px; border-radius: 4px; }
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .products-grid { grid-template-columns: repeat(3, 1fr); }
+  .slider-track .product-card { min-width: calc(33.33% - 14px); }
+}
+@media (max-width: 760px) {
+  .products-grid { grid-template-columns: repeat(2, 1fr); }
+  .slider-track .product-card { min-width: calc(50% - 10px); }
+}
+@media (max-width: 460px) {
+  .products-grid { grid-template-columns: 1fr; }
+  .slider-track .product-card { min-width: 100%; }
+}

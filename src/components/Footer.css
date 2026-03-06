@@ -1,0 +1,87 @@
+/* ===== Footer CSS ===== */
+.footer { background: #0F1F0E; padding: 70px 0 0; }
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1.5fr;
+  gap: 40px; margin-bottom: 50px;
+}
+
+/* Brand column */
+.footer-logo {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--font-display); font-size: 1.4rem; font-weight: 700;
+  color: var(--cream); margin-bottom: 14px; text-decoration: none;
+}
+.footer-logo span  { color: var(--gold); }
+.footer-brand p    { font-size: 0.82rem; color: rgba(255,255,255,.45); line-height: 1.7; max-width: 240px; margin-bottom: 20px; }
+
+.social-links { display: flex; gap: 10px; }
+.social-link  {
+  width: 36px; height: 36px; border-radius: var(--radius-sm);
+  background: rgba(255,255,255,.07); color: rgba(255,255,255,.6);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem; transition: var(--transition); text-decoration: none;
+}
+.social-link:hover { background: var(--gold); color: white; }
+
+/* Certifications */
+.footer-certifications { margin-top: 20px; display: flex; flex-direction: column; gap: 8px; }
+.cert-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: var(--radius-sm); padding: 7px 10px;
+}
+.cert-badge i    { color: var(--gold-light); font-size: 0.9rem; }
+.cert-badge span { font-size: 0.75rem; color: rgba(255,255,255,.55); }
+
+/* Footer columns */
+.footer-col h5 {
+  font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: rgba(255,255,255,.85);
+  margin-bottom: 16px; font-family: var(--font-body);
+}
+.footer-col ul { display: flex; flex-direction: column; gap: 8px; }
+.footer-col ul li a {
+  font-size: 0.82rem; color: rgba(255,255,255,.45);
+  transition: var(--transition); text-decoration: none; display: block;
+}
+.footer-col ul li a:hover { color: var(--gold-light); padding-left: 4px; }
+
+/* Contact links */
+.contact-link {
+  display: flex; align-items: flex-start; gap: 8px;
+  font-size: 0.82rem; color: rgba(255,255,255,.45);
+  text-decoration: none; transition: var(--transition);
+  line-height: 1.5;
+}
+.contact-link:hover { color: var(--gold-light); }
+.contact-link i { color: var(--gold); margin-top: 2px; flex-shrink: 0; }
+
+/* Payment badges */
+.payment-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.pay-badge {
+  background: rgba(255,255,255,.08); padding: 4px 8px;
+  border-radius: 4px; font-size: 0.7rem; color: rgba(255,255,255,.5);
+}
+
+/* Bottom bar */
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.07);
+  padding: 20px 0;
+  display: flex; align-items: center;
+  justify-content: space-between; flex-wrap: wrap; gap: 12px;
+}
+.footer-bottom p { font-size: 0.78rem; color: rgba(255,255,255,.3); margin: 0; }
+.footer-bottom-links { display: flex; gap: 20px; }
+.footer-bottom-links a {
+  font-size: 0.78rem; color: rgba(255,255,255,.3);
+  transition: var(--transition); text-decoration: none;
+}
+.footer-bottom-links a:hover { color: var(--gold-light); }
+
+/* Responsive */
+@media (max-width: 1100px) { .footer-top { grid-template-columns: 1fr 1fr 1fr; } }
+@media (max-width: 680px)  { .footer-top { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 420px)  { .footer-top { grid-template-columns: 1fr; } }
